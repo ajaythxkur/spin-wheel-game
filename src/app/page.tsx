@@ -1,95 +1,63 @@
+import "./page.css";
+import { FaXTwitter } from "react-icons/fa6";
+import Link from "next/link";
 import Image from "next/image";
-import styles from "./page.module.css";
-
 export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const socials = [
+    {
+      path: "https://x.com/Meowtos",
+      icon: <FaXTwitter className="sc-icon" />
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+    }
+  ]
+  return (
+    <section className="home-section d-flex align-items-center">
+      <div className="d-flex gap-3 justify-content-between border-3 border-top border-bottom p-3 border-dark position-fixed top-0 w-100">
+        {
+          Array.from({ length: 12 }).map(_v => (
+            <p className="mb-0">Say $MEOW</p>
+          ))
+        }
+      </div>
+      <div className="container">
+        <div className="row align-items-end">
+          <div className="col-md-12">
+            <div className="text-center">
+              <h1>$MEOW</h1>
+            </div>
+          </div>
+          <div className="col-md-4">
+            <h3>
+              Just a cat with few dollars on aptos $MEOW
+            </h3>
+          </div>
+          <div className="col-md-4">
+            <div className="text-center">
+              <Image alt="$MEOW" height={350} width={350} className="rounded-circle" src={`https://pbs.twimg.com/profile_images/1838965904358453248/NRODN2gv_400x400.jpg`} />
+              <p className="pt-3 mb-0">Powered by Aptos</p>
+            </div>
+          </div>
+          <div className="col-md-4">
+            <div className="d-flex gap-3 mb-2">
+              {
+                socials.map((v, i) => (
+                  <Link href={v.path} key={i}>{v.icon}</Link>
+                ))
+              }
+            </div>
+            <Link target="_blank" href={`https://pump.uptos.xyz/token/0x24dc0c6bd0a98f31961589e6432a8038833128f7c802ba148172553987c379f::MEOW::MEOW`}>
+              <button className="btn">BUY $MEOW</button>
+            </Link>
+          </div>
         </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </div>
+      <div className="d-flex gap-3 justify-content-between border-3 border-top border-bottom p-3 border-dark position-fixed bottom-0 w-100">
+        {
+          Array.from({ length: 12 }).map(_v => (
+            <p className="mb-0">Say $MEOW</p>
+          ))
+        }
+      </div>
+    </section>
   );
 }

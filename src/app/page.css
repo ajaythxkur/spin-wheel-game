@@ -1,0 +1,30 @@
+.home-section{
+  height: 100vh;
+}
+.home-section .container {
+  
+}
+h1 {
+  font-size: 74px;
+}
+.sc-icon {
+  background-color: var(--white);
+  padding: 8px;
+  border-radius: 100%;
+  border: 2px solid;
+  font-size: 45px;
+  color: var(--foreground);
+}
+
+.btn {
+  padding: 12px 40px;
+  border: 2px solid;
+  background-color: var(--btn-bg);
+  border-radius: 0%;
+  font-size: 20px;
+}
+.btn:hover{
+  background-color: var(--white);
+  border: 2px solid;
+}
+/* a {} */

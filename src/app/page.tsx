@@ -14,8 +14,8 @@ export default function Home() {
     <section className="home-section d-flex align-items-center">
       <div className="d-flex gap-3 justify-content-between border-3 border-top border-bottom p-3 border-dark position-fixed top-0 w-100">
         {
-          Array.from({ length: 12 }).map(_v => (
-            <p className="mb-0">Say $MEOW</p>
+          Array.from({ length: 12 }).map((_,i) => (
+            <p className="mb-0" key={i}>Say $MEOW</p>
           ))
         }
       </div>
@@ -53,8 +53,8 @@ export default function Home() {
       </div>
       <div className="d-flex gap-3 justify-content-between border-3 border-top border-bottom p-3 border-dark position-fixed bottom-0 w-100">
         {
-          Array.from({ length: 12 }).map(_v => (
-            <p className="mb-0">Say $MEOW</p>
+          Array.from({ length: 12 }).map((_,i) => (
+            <p className="mb-0" key={i}>Say $MEOW</p>
           ))
         }
       </div>

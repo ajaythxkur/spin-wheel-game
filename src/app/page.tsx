@@ -1,14 +1,16 @@
 import "./page.css";
-import { FaXTwitter } from "react-icons/fa6";
+import { FaTelegram, FaXTwitter } from "react-icons/fa6";
 import Link from "next/link";
-import Image from "next/image";
 import { Logo } from "@/components/logo";
 export default function Home() {
   const socials = [
     {
       path: "https://x.com/Meowtos",
       icon: <FaXTwitter className="sc-icon" />
-
+    },
+    {
+      path: "https://t.me/meowaptos",
+      icon: <FaTelegram className="sc-icon" />
     }
   ]
   return (

@@ -33,13 +33,15 @@ export default function Home() {
         <div className="row align-items-center">
           <div className="col-md-12">
             <div className="text-center">
-              <h1>$MEOW</h1>
+              <h1 className="">$MEOW</h1>
             </div>
           </div>
           <div className="col-md-4">
             <h3 className="mb-0">
-              Just a cat with few dollars on aptos $MEOW
+              Just a cat with few dollars on Aptos $MEOW
+              
             </h3>
+            <p className="">Meme with culture</p>
           </div>
           <div className="col-md-4 text-center">
             <Logo />
@@ -49,7 +51,7 @@ export default function Home() {
             <div className="d-flex gap-3 mt-3 justify-content-center">
               {
                 socials.map((v, i) => (
-                  <Link href={v.path} key={i}>{v.icon}</Link>
+                  <Link href={v.path} key={i} target="_blank">{v.icon}</Link>
                 ))
               }
             </div>

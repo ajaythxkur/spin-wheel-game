@@ -1,9 +1,10 @@
 :root {
   --tw-bg-opacity: 1;
-  --background: rgb(137 255 248 / var(--tw-bg-opacity));
+  --background: #AACC7D;
   --foreground: #171717;
   --white: #d8fffb;
   --btn-bg: #e0ffd3;
+  --pink: #1C5B6D;
 }
 
 /* @media (prefers-color-scheme: dark) {

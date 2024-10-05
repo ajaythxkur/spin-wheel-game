@@ -19,6 +19,6 @@ export function Logo(){
     }, []);
     console.log(src);
     return(
-        <Image alt="$MEOW" height={350} width={350} className="rounded-circle mt-3" src={src} unoptimized={true}/>
+        <Image alt="$MEOW" height={350} width={350} className="meow-logo rounded-circle mt-3" src={src} unoptimized={true}/>
     )
 }

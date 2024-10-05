@@ -2,6 +2,7 @@ import "./page.css";
 import { FaXTwitter } from "react-icons/fa6";
 import Link from "next/link";
 import Image from "next/image";
+import { Logo } from "@/components/logo";
 export default function Home() {
   const socials = [
     {
@@ -39,7 +40,7 @@ export default function Home() {
             </h3>
           </div>
           <div className="col-md-4 text-center">
-            <Image alt="$MEOW" height={350} width={350} className="rounded-circle mt-3" src={`https://pbs.twimg.com/profile_images/1838965904358453248/NRODN2gv_400x400.jpg`} />
+            <Logo />
             <p className="pt-3 mb-0">Powered by Aptos</p>
           </div>
           <div className="col-md-4 text-center">

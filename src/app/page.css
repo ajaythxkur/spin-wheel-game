@@ -1,8 +1,9 @@
-.home-section{
+.home-section {
   height: 100vh;
 }
 h1 {
-  font-size: 74px;
+  font-size: 56px;
+  line-height: 64px;
 }
 .sc-icon {
   background-color: var(--white);
@@ -15,59 +16,114 @@ h1 {
 
 .btn {
   padding: 12px 40px;
-  border: 2px solid;
+  border: 4px solid;
   background-color: var(--btn-bg);
   border-radius: 0%;
   font-size: 20px;
 }
-.btn:hover{
-  background-color: var(--white);
-  border: 2px solid;
-}
-.marquee, .marquee-wrapper{
-  background-color: var(--background);
+.btn:hover {
+  background-color: var(--white) !important;
+  color: var(--background) !important;
 }
 
-.marquee-wrapper {
-  overflow: hidden;
+.vec-main .vectors,
+.btn-main .btns {
+  position: absolute;
+}
+.vec-main .vec-1 {
+  top: 3%;
+  left: 18%;
+  height: 120px;
+  width: 120px;
+}
+.vec-main .vec-2 {
+  top: 10%;
+  right: 20%;
+  height: 120px;
+  width: 120px;
+}
+.vec-main .vec-3 {
+  bottom: 25%;
+  left: 26%;
+  height: 150px;
+  width: 150px;
+}
+.vec-main .vec-4 {
+  bottom: 35%;
+  right: 10%;
+  height: 130px;
+  width: 130px;
+}
+.vec-main .vec-5 {
+  bottom: 12%;
+  right: 28%;
+  height: 120px;
+  width: 120px;
 }
 
-.marquee {
-  display: flex;
-  animation: marquee 10s linear infinite;
+.btns{
+  color: var(--light);
+  border: 4px solid var(--dark) !important;
 }
-
-.marquee p {
-  white-space: nowrap;
-  margin-right: 3rem; /* Adjust spacing between items */
+.btn1 {
+  top: 10%;
+  left: 45%;
+  background: var(--btn-1) !important;
+  color: var(--btntxt-1) !important;
 }
-
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+.btn2 {
+  top: 50%;
+  left: 10%;
+  transform: rotate(-30deg);
+  background: var(--btn-2) !important;
+  color:var(--btntxt-2) !important;
 }
-.pink {
-  color: var(--pink);
+.btn3 {
+  bottom: 10%;
+  left: 10%;
+  transform: rotate(30deg);
+  background: var(--btn-3) !important;
+}
+.btn4 {
+  bottom: 10%;
+  right: 10%;
+  transform: rotate(-30deg);
+  background: var(--btn-4) !important;
 }
 
 /* a {} */
-@media(max-width:767px) and (min-width:320px){
-  .home-section{
+@media (max-width: 767px) and (min-width: 320px) {
+  .home-section {
     height: unset;
-    padding: 100px 0px;
+    padding: 100px 0px 0px 0px;
   }
-  .container .row{
+  .container .row {
     text-align: center;
   }
-  h1 {
-    font-size: 50px;
+  h1.w-50 {
+    font-size: 40px;
+    line-height: 48px;
+    max-width:100% !important;
+    width: 100% !important;
+    margin-top: 80px !important;
   }
   .meow-logo {
     height: 200px !important;
     width: 200px !important;
+  }
+  .vectors, .btn1, .btn2{
+    display: none !important;
+  }
+  .btn3{
+    top: 10%;
+    bottom: unset;
+    left: 2%;
+    font-size: 14px;;
+  }
+  .btn4{
+    top: 10%;
+    bottom: unset;
+    right: 2%;
+    font-size: 14px;
   }
 }

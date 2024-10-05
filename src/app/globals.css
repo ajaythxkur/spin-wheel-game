@@ -1,10 +1,27 @@
-:root {
+/* :root {
   --tw-bg-opacity: 1;
   --background: #AACC7D;
   --foreground: #171717;
   --white: #d8fffb;
   --btn-bg: #e0ffd3;
   --pink: #1C5B6D;
+} */
+:root {
+  --tw-bg-opacity: 1;
+  --background: #00B3B0;
+  --foreground: #171717;
+  --white: #d8fffb;
+  --btn-bg: #FCE37C;
+  --pink: #1C5B6D;
+  --btn-1:#5B1D42;
+  --btn-2:#116379;
+  --btn-3:#000000;
+  --btn-4:#2AABEE;
+  --btntxt-2:#00C8C6;
+  --btntxt-1:#FC79C9;
+  --light:#ffffff;
+  --dark:#000000;
+
 }
 
 /* @media (prefers-color-scheme: dark) {

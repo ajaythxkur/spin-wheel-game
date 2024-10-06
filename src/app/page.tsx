@@ -15,22 +15,20 @@ export default function Home() {
     }
   ]
   return (
-    <section className="home-section d-flex align-items-end">
+    <section className="home-section">
       <div className="container">
         <div className="row">
-          <div className="col-md-12">
-            <div className="text-center">
-              <h1 className="w-50 m-auto mb-4">Just a cat with few dollars on Aptos $MEOW</h1>
-              <Link target="_blank" href={`https://pump.uptos.xyz/token/0x24dc0c6bd0a98f31961589e6432a8038833128f7c802ba148172553987c379f::MEOW::MEOW`}>
-                <button className="btn mt-3 rounded-pill">BUY $MEOW</button>
-              </Link>
-            </div>
-            <div className="text-center">
+          <div className="col-md-12 text-center">
+            <h1 className="m-auto">Just a cat with few dollars on Aptos $MEOW</h1>
+            <Link target="_blank" href={`https://pump.uptos.xyz/token/0x24dc0c6bd0a98f31961589e6432a8038833128f7c802ba148172553987c379f::MEOW::MEOW`}>
+              <button className="btn mt-3 rounded-pill">BUY $MEOW</button>
+            </Link>
+            <div className="text-center logo">
               <Logo />
             </div>
           </div>
         </div>
-      <Vector />
+        <Vector />
       </div>
     </section>
   );

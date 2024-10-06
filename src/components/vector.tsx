@@ -4,6 +4,10 @@ import Link from "next/link";
 import { toast } from "sonner";
 
 export function Vector() {
+    const playSound = () => {
+        const audio = new Audio('/media/meow2.mp3');  // Relative to the public directory
+        audio.play();
+      };
     return (
         <>
             <div className="vec-main">
@@ -15,8 +19,8 @@ export function Vector() {
             </div>
 
             <div className="btn-main">
-                <button className="btn rounded-pill btns btn1" onClick={()=>toast("Gm Meow")}>GM $MEOW</button>
-                <button className="btn rounded-pill btns btn2" onClick={()=>toast("Meow Meow")}>SAY $MEOW</button>
+                <button className="btn rounded-pill btns btn1" onClick={playSound}>GM $MEOW</button>
+                <button className="btn rounded-pill btns btn2" onClick={playSound}>SAY $MEOW</button>
                 <Link href={'https://x.com/Meowtos'} target="_blank">
                 <button className="btn rounded-pill btns btn3">TWEET $MEOW</button>
                 </Link>
@@ -24,6 +28,7 @@ export function Vector() {
                 <button className="btn rounded-pill btns btn4">TG $MEOW</button>
                 </Link>
             </div>
+            
         </>
     )
 }

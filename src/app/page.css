@@ -129,6 +129,7 @@ h1 {
     /* height: unset; */
     padding: 100px 0px 0px 0px;
     align-items:unset;
+    overflow: hidden;
   }
   .home-section .row{
     height: 100%;

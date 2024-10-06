@@ -19,10 +19,14 @@ export function Logo(){
         return () => clearInterval(intervalId);
     }, []);
     console.log(src);
+    const playSound = () => {
+        const audio = new Audio('/media/meow2.mp3');  // Relative to the public directory
+        audio.play();
+      };
     return(
         <>
         
-        <Image alt="$MEOW" height={350} width={350} className="meow-logo mt-3" src={"/media/eye-close.webp"} unoptimized={true}/>
+        <Image alt="$MEOW" height={350} width={350} onClick={playSound} className="meow-logo mt-3" src={"/media/eye-close.webp"} unoptimized={true}/>
         </>
     )
 }

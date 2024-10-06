@@ -97,10 +97,10 @@ h1 {
 
 /* a {} */
 @media (max-width: 767px) and (min-width: 320px) {
-  .home-section {
-    height: 80vh !important;
+  /* .home-section {
+    height: 100vh !important;
     padding: 100px 0px 0px 0px;
-  }
+  } */
   .container .row {
     text-align: center;
   }

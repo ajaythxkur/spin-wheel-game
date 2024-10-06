@@ -125,14 +125,16 @@ h1 {
 
 /* a {} */
 @media (max-width: 767px) and (min-width: 320px) {
+  body, html {
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+  }
   .home-section {
-    /* height: unset; */
     padding: 100px 0px 0px 0px;
     align-items:unset;
     overflow: hidden;
-  }
-  .home-section .row{
-    height: 100%;
   }
   .home-section .col-md-12{
     display: flex;
@@ -143,12 +145,19 @@ h1 {
     font-size: 40px;
     line-height: 48px;
     width: 100% !important;
-    padding-top: 20px !important;
+    padding-top: 100px !important;
+  }
+  .buy-btn{
+    margin-top: 42px !important;
   }
   .meow-logo {
-    height: 200px !important;
-    width: 200px !important;
-  }
+    height: 300px !important;
+    width: 300px !important;
+    position: fixed;
+    bottom: 0px;
+    left: 13%;
+    margin-top: 40px !important;
+   }
   .vectors, .btn1, .btn2{
     display: none !important;
   }

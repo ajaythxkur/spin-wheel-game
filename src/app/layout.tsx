@@ -3,7 +3,7 @@ import { Protest_Strike } from "next/font/google"
 import "./globals.css";
 import 'bootstrap/dist/css/bootstrap.css'
 import { Bootstrap } from "@/context/Bootstrap";
-
+import { Toaster } from "sonner";
 const font = Protest_Strike({ subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
@@ -21,6 +21,7 @@ export default function RootLayout({
       <body className={`${font.className}`}>
         {children}
         <Bootstrap />
+        <Toaster className={font.className} position="top-right" />
       </body>
     </html>
   );

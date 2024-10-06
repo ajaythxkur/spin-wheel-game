@@ -1,5 +1,7 @@
 "use client"
 import Image from "next/image";
+import Link from "next/link";
+import { toast } from "sonner";
 
 export function Vector() {
     return (
@@ -13,10 +15,14 @@ export function Vector() {
             </div>
 
             <div className="btn-main">
-                <button className="btn rounded-pill btns btn1">GM $MEOW</button>
-                <button className="btn rounded-pill btns btn2">SAY $MEOW</button>
+                <button className="btn rounded-pill btns btn1" onClick={()=>toast("Gm Meow")}>GM $MEOW</button>
+                <button className="btn rounded-pill btns btn2" onClick={()=>toast("Meow Meow")}>SAY $MEOW</button>
+                <Link href={'https://x.com/Meowtos'} target="_blank">
                 <button className="btn rounded-pill btns btn3">TWEET $MEOW</button>
+                </Link>
+                <Link href={'https://t.me/meowaptos'} target="_blank">
                 <button className="btn rounded-pill btns btn4">TG $MEOW</button>
+                </Link>
             </div>
         </>
     )

@@ -1,0 +1,1 @@
+aptos move publish --named-addresses meow=$PUBLISHER_ADDR,meow_admin=$PUBLISHER_ADDR --included-artifacts none --skip-fetch-latest-git-deps

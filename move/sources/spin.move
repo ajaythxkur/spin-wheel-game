@@ -19,6 +19,13 @@ module meow::meow_spin {
         min_spin_amount: u64,
     }
 
+    struct Config has key {
+        thousand_x_on: u64,
+        hundered_x_on: u64,
+        ten_x_on: u64,
+        two_x_on: u64,
+    }
+
     struct UserWinning has key {
         wins: SmartVector<address>
     }
@@ -50,9 +57,11 @@ module meow::meow_spin {
     const ECLAIM_DOES_NOT_EXIST: u64 = 4;
     const ENOT_OBJECT_OWNER: u64 = 5;
     const ENO_WINS: u64 = 6;
+    const ENO_CONFIG: u64 = 7;
 
     const APP_SEED: vector<u8> = b"MEOW_SPIN";
     const MAX_RANGE: u64 = 1000000;
+    const UPPER_BOUND: u64 = 10000;
 
     fun init_module(creator: &signer) {
         let constructor_ref = &object::create_named_object(creator, APP_SEED);
@@ -68,6 +77,24 @@ module meow::meow_spin {
 
     fun get_app_signer(): signer acquires ObjectController {
         object::generate_signer_for_extending(&borrow_global<ObjectController>(get_app_signer_addr()).extend_ref)
+    }
+
+    public entry fun set_wheel_configuration(account: &signer, thousand_x_on: u64, hundered_x_on: u64, ten_x_on: u64, two_x_on: u64) acquires Config {
+        assert_is_admin(address_of(account));
+        if(!exists<Config>(address_of(account))){
+            move_to(account, Config {
+                thousand_x_on,
+                hundered_x_on,
+                ten_x_on,
+                two_x_on,
+            });
+        } else {
+            let config = borrow_global_mut<Config>(address_of(account));
+            config.thousand_x_on = thousand_x_on;
+            config.hundered_x_on = hundered_x_on;
+            config.ten_x_on = ten_x_on;
+            config.two_x_on = two_x_on;
+        };
     }
 
     public entry fun set_coin_configuration<CoinType>(account: &signer, min_spin_amount: u64) acquires TokenConfig {
@@ -101,19 +128,21 @@ module meow::meow_spin {
     }
 
     #[randomness]
-    entry fun spin_wheel<CoinType>(account: &signer) acquires TokenConfig, UserWinning  {
+    entry fun spin_wheel<CoinType>(account: &signer) acquires TokenConfig, UserWinning, Config  {
+        assert_config_exists();
         assert_token_config_exists();
         let token_config = borrow_global<TokenConfig>(@meow_admin);
         assert_coin_type_correct(coin_struct_name<CoinType>(), token_config.coin_type);
         aptos_account::transfer_coins<CoinType>(account, get_app_signer_addr(), token_config.min_spin_amount);
         let random_value = randomness::u64_range(0, MAX_RANGE);
-        let multiplier = if (random_value % MAX_RANGE < 10) {
+        let config = borrow_global<Config>(@meow_admin);
+        let multiplier = if (random_value < config.thousand_x_on) {
             1000
-        } else if(random_value % MAX_RANGE < (10 + 100)) { 
+        } else if(random_value < (config.thousand_x_on + config.hundered_x_on)) { 
             100
-        } else if (random_value % MAX_RANGE < (10 + 100 + 50000)) { 
+        } else if (random_value < (config.thousand_x_on + config.hundered_x_on + config.ten_x_on)) { 
             10
-        } else if (random_value % MAX_RANGE < (10 + 100 + 50000 + 150000)) { 
+        } else if (random_value < (config.thousand_x_on + config.hundered_x_on + config.ten_x_on + config.two_x_on)) { 
             2
         } else {
             0
@@ -189,6 +218,9 @@ module meow::meow_spin {
     fun assert_token_config_exists(){
         assert!(exists<TokenConfig>(@meow_admin), ENO_TOKEN_CONFIGRATION);
     }
+    fun assert_config_exists(){
+        assert!(exists<Config>(@meow_admin), ENO_CONFIG);
+    }
     fun assert_not_enough_coins(amount_a: u64, amount_b: u64) {
         assert!(amount_a >= amount_b, ENOT_ENOUGH_COINS);
     }
@@ -224,6 +256,13 @@ module meow::meow_spin {
         assert_token_config_exists();
         let token_config = borrow_global<TokenConfig>(@meow_admin);
         (string::utf8(token_config.coin_type), token_config.min_spin_amount)
+    }
+
+    #[view]
+    public fun get_configuration(): (u64, u64, u64, u64) acquires TokenConfig {
+        assert_config_exists();
+        let config = borrow_global<Config>(@meow_admin);
+        (config.thousand_x_on, config.hundered_x_on, config.ten_x_on, config.two_x_on)
     }
 
     #[view]

@@ -4,6 +4,7 @@ import "./globals.css";
 import 'bootstrap/dist/css/bootstrap.css'
 import { Bootstrap } from "@/context/Bootstrap";
 import { Toaster } from "sonner";
+import { WalletProvider } from "@/context/WalletProvider";
 const font = Protest_Strike({ subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
@@ -19,7 +20,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${font.className}`}>
-        {children}
+        <WalletProvider>
+          {children}
+        </WalletProvider>
         <Bootstrap />
         <Toaster className={font.className} position="top-right" />
       </body>

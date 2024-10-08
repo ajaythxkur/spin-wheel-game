@@ -2,11 +2,19 @@
 import '@/assets/css/spinny.css'
 import '@/assets/css/spinny-resp.css'
 import Image from 'next/image'
-import ConnectWallet from '@/app/spinny/Connect'
-import Spinner from '@/app/spinny/Spinner'
 import Link from 'next/link';
 import { GoArrowUpRight } from "react-icons/go";
 import { WalletButtons } from '@/components/WalletButton'
+import dynamic from 'next/dynamic';
+const SpinWheel = dynamic(
+    async () => {
+        const { SpinWheel } = await import("../Wheel");
+        return { default: SpinWheel };
+    },
+    {
+        ssr: false,
+    }
+);
 export default function Body() {
     return (
         <>
@@ -15,7 +23,7 @@ export default function Body() {
                     <div className="container">
                         <div className="row align-items-center">
                             <div className="col-2">
-                                <Image src="/media/meow-spin.png"  className="logo" alt="meow-logo" height={80} width={80} />
+                                <Image src="/media/meow-spin.png" className="logo" alt="meow-logo" height={80} width={80} />
                             </div>
                             <div className="col-10 d-flex justify-content-end">
                                 <div className="menu d-flex align-items-center gap-5 me-5">
@@ -39,14 +47,14 @@ export default function Body() {
                                 <div className="text-center">
                                     <Image src="/media/Group 9.png" alt="meow-logo" className='vc-2' height={61} width={264} />
                                 </div>
-                                <Spinner />
+                                {/* <Spinner /> */}
+                                <SpinWheel />
 
-                             
                             </div>
                         </div>
                         <div className="stickers">
-                        <Image src="/media/meow-sticker.png" alt='stickers' height={65} width={319} />
-                    </div>
+                            <Image src="/media/meow-sticker.png" alt='stickers' height={65} width={319} />
+                        </div>
                     </div>
                 </section>
             </section>

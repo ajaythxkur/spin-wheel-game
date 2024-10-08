@@ -95,7 +95,6 @@ const WalletView = ({ wallet }: { wallet: Wallet }) => {
             connect(walletName);
         } catch (error) {
             console.warn(error);
-            window.alert("Failed to connect wallet");
         }
     };
     if (!isWalletReady && isRedirectable()) {

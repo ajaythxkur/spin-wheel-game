@@ -1,9 +1,6 @@
 /* --------------------------------------------------------- */
 /* Spin page */
 /* --------------------------------------------------------- */
-.container {
-    max-width: 85% !important;
-}
 .spin-main{
     background-image: url('/media/spin-bg.png');
     background-size: cover;
@@ -11,6 +8,12 @@
     background-repeat: no-repeat;
     font-family: Arial, Helvetica, sans-serif !important;
     letter-spacing: 0.5px;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 85% !important;
 }
 
 .header {
@@ -28,7 +31,7 @@
 
 .connect-btn {
     border: 4px solid #EC61A4;
-    padding: 16px 24px;
+    padding: 10px 24px;
     background: #5B1D42;
     color: #EC61A4;
     transition: all 0.5s ease;
@@ -37,29 +40,32 @@
     background: #2D0E21;
     color: #ffffff;
 }
+
+/* Spinny Section */
 .spinny {
     background: transparent;
-    padding: 180px 0px 120px 0px;
+    padding: 160px 0px 80px 0px;
 }
 
 .spinny .container {
     background: #2D0E21 !important;
-    padding: 0px 20px 70px 20px;
+    padding: 0px 20px 60px 20px;
     max-width: 65% !important;
     position: relative;
 }
 
 .spinny .vc-1 {
+    margin-top: -120px;
+    z-index: 99;
     position: relative;
-    top: -110px;
 }
 
 .spinny .vc-2 {
-    margin-top: -250px;
+    margin-top: -30px;
 }
 
 .btn-2 {
-    margin-top: 90px;
+    margin-top: 60px;
 }
 
 
@@ -113,6 +119,7 @@
     width: fit-content;
     margin: auto;
     position: relative;
+    padding-top: 60px;
 }
 
 .spin-wrapper::-webkit-scrollbar {
@@ -136,7 +143,7 @@
     border-bottom: 1px solid #ffffff20;
 }
 
-.spin-item p {
+/* .spin-item p {
     position: absolute;
     left: 80px;
     top: 60px;
@@ -145,4 +152,14 @@
     line-height: 48.1px;
     text-align: center;
     color: #FC79C9;
+} */
+.spin-item p {
+    font-size: 32.06px;
+    font-weight: 900;
+    line-height: 48.1px;
+    text-align: center;
+    color: #FC79C9;
+    margin-bottom: 0px;
+    margin-top: -75px;
+    padding-bottom: 30px;
 }

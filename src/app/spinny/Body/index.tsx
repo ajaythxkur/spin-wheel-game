@@ -3,6 +3,8 @@ import '@/assets/css/spinny.css'
 import Image from 'next/image'
 import ConnectWallet from '@/app/spinny/Connect'
 import Spinner from '@/app/spinny/Spinner'
+import Link from 'next/link';
+import { GoArrowUpRight } from "react-icons/go";
 export default function Body() {
     return (
         <>
@@ -14,6 +16,11 @@ export default function Body() {
                                 <Image src="/media/meow-spin.png" alt="meow-logo" height={92} width={92} />
                             </div>
                             <div className="col-6 d-flex justify-content-end">
+                                <div className="menu d-flex align-items-center gap-5 me-5">
+                                    <Link href="/#"><p className='fs-6 m-0'>Join Tg</p></Link>
+                                    <Link href="/#"><p className='fs-6 m-0'>Follow X</p></Link>
+                                    <Link href="/#"><p className='fs-6 m-0'>Buy $MEOW <GoArrowUpRight className='mb-1 fs-5' /></p></Link>
+                                </div>
                                 <ConnectWallet />
                             </div>
                         </div>
@@ -37,6 +44,9 @@ export default function Body() {
                             </div> */}
                             </div>
                         </div>
+                        <div className="stickers">
+                        <Image src="/media/meow-sticker.png" alt='stickers' height={65} width={319} />
+                    </div>
                     </div>
                 </section>
             </section>

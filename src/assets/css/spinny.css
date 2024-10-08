@@ -9,12 +9,21 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    font-family: Arial, Helvetica, sans-serif !important;
+    letter-spacing: 0.5px;
 }
 
 .header {
-    /* background: transparent !important; */
     background: #5B1D42CC;
     border-bottom: 1px solid #FFFFFF33;
+}
+.menu a{
+    text-decoration: none;
+    font-weight: 500;
+    color: #ffffff;
+}
+.menu a:hover{
+    color: #EC61A4 !important;
 }
 
 .connect-btn {
@@ -22,10 +31,11 @@
     padding: 16px 24px;
     background: #5B1D42;
     color: #EC61A4;
+    transition: all 0.5s ease;
 }
 .connect-btn:hover{
     background: #2D0E21;
-    color: #EC61A4;
+    color: #ffffff;
 }
 .spinny {
     background: transparent;
@@ -36,6 +46,7 @@
     background: #2D0E21 !important;
     padding: 0px 20px 70px 20px;
     max-width: 65% !important;
+    position: relative;
 }
 
 .spinny .vc-1 {
@@ -90,6 +101,11 @@
 
 .wallet-item:last-child {
     border-bottom: unset;
+}
+.stickers{
+    position: absolute;
+    right: 0px;
+    bottom: 0px;
 }
 
 /* Spinner */

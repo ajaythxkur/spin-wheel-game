@@ -1,11 +1,3 @@
-/* :root {
-  --tw-bg-opacity: 1;
-  --background: #AACC7D;
-  --foreground: #171717;
-  --white: #d8fffb;
-  --btn-bg: #e0ffd3;
-  --pink: #1C5B6D;
-} */
 :root {
   --tw-bg-opacity: 1;
   --background: #00B3B0;
@@ -23,14 +15,6 @@
   --dark:#000000;
 
 }
-
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-} */
-
 html,
 body {
   max-width: 100vw;
@@ -39,7 +23,7 @@ body {
 
 body {
   color: var(--foreground) !important;
-  background: var(--background) !important;
+  /* background: var(--background) !important; */
 }
 
 * {
@@ -52,9 +36,3 @@ a {
   color: inherit;
   text-decoration: none;
 }
-
-/* @media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
-} */

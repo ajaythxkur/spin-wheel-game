@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { GoArrowUpRight } from "react-icons/go";
 import { WalletButtons } from '@/components/WalletButton'
 import dynamic from 'next/dynamic';
+import { BUY_LINK, TG, TWITTER } from '@/utils/constant';
 const SpinWheel = dynamic(
     async () => {
         const { SpinWheel } = await import("../Wheel");
@@ -27,9 +28,9 @@ export default function Body() {
                             </div>
                             <div className="col-10 d-flex justify-content-end">
                                 <div className="menu d-flex align-items-center gap-5 me-5">
-                                    <Link href="/#"><p className='fs-6 m-0'>Join Tg</p></Link>
-                                    <Link href="/#"><p className='fs-6 m-0'>Follow X</p></Link>
-                                    <Link href="/#"><p className='fs-6 m-0'>Buy $MEOW <GoArrowUpRight className='mb-1 fs-5' /></p></Link>
+                                    <Link href={TG} target='_blank'><p className='fs-6 m-0'>Join Tg</p></Link>
+                                    <Link href={TWITTER} target='_blank'><p className='fs-6 m-0'>Follow X</p></Link>
+                                    <Link href={BUY_LINK} target='_blank'><p className='fs-6 m-0'>Buy $MEOW <GoArrowUpRight className='mb-1 fs-5' /></p></Link>
                                 </div>
                                 <WalletButtons />
                             </div>

@@ -3,6 +3,7 @@ import { FaTelegram, FaXTwitter } from "react-icons/fa6";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { Vector } from "@/components/vector";
+import { BUY_LINK } from "@/utils/constant"
 export default function Home() {
   const socials = [
     {
@@ -20,7 +21,7 @@ export default function Home() {
         <div className="row">
           <div className="col-md-12 text-center">
             <h1 className="m-auto">Just a cat with few dollars on Aptos $MEOW</h1>
-            <Link target="_blank" href={`https://pump.uptos.xyz/token/0x24dc0c6bd0a98f31961589e6432a8038833128f7c802ba148172553987c379f::MEOW::MEOW`}>
+            <Link target="_blank" href={BUY_LINK}>
               <button className="buy-btn btn mt-3 rounded-pill">BUY $MEOW</button>
             </Link>
             <div className="text-center logo">

@@ -6,9 +6,6 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   } */
-   .spin-main{
-    height: unset;
-   }
   
   .wheel-container {
     display: flex;

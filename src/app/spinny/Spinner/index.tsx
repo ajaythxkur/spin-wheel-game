@@ -23,6 +23,7 @@ export default function Spinner() {
     const [spinning, setSpinning] = useState(false);
     const [spinDegrees, setSpinDegrees] = useState(0); // Tracks the total rotation in degrees
     const [isInfiniteScrolling, setIsInfiniteScrolling] = useState(false);
+    const [result, setResult] = useState<string | null>(null); // To store the result of the spin
 
     useEffect(() => {
         async function getCoinConfig() {
@@ -79,7 +80,6 @@ export default function Spinner() {
                     if (event) {
                         const target = event.data["win_multiplier"];
                         const targetIndex = items.findIndex((v) => v.target.toString() === target.toString());
-                        console.log(targetIndex);
 
                         const spinRounds = 5; // Total number of spins before stopping
                         const itemHeight = 150; // Adjust this based on your item height
@@ -88,6 +88,7 @@ export default function Spinner() {
 
                         setTimeout(() => {
                             setSpinning(false);
+                            setResult(items[targetIndex].multiplier); // Set the result based on the landed item
                         }, 4000); // Wait for the spin to stop
                     }
                 }, 5000); // Infinite scrolling duration (5 seconds)
@@ -133,6 +134,13 @@ export default function Spinner() {
                     {spinning || isInfiniteScrolling ? 'Spinning...' : 'Spin'}
                 </button>
             </div>
+
+            {/* Display result */}
+            {result && !spinning && (
+                <div className="text-center mt-4">
+                    <h3 className='text-light m-0'>Congratulations! You won {result}</h3>
+                </div>
+            )}
         </div>
     );
 };

@@ -15,9 +15,13 @@ export default function Spinner() {
     const items = [
         { id: 1, target: 2, multiplier: '2x', image: '/media/vector (7).png' },
         { id: 2, target: 10, multiplier: '10x', image: '/media/vector (7).png' },
-        { id: 5, target: 0, multiplier: 'Null', image: '/media/vector (7).png' },
-        { id: 3, target: 100, multiplier: '100x', image: '/media/vector (7).png' },
-        { id: 4, target: 1000, multiplier: '1000x', image: '/media/vector (7).png' },
+        { id: 3, target: 0, multiplier: 'Null', image: '/media/vector (7).png' },
+        { id: 4, target: 100, multiplier: '100x', image: '/media/vector (7).png' },
+        { id: 5, target: 1000, multiplier: '1000x', image: '/media/vector (7).png' },
+        { id: 6, target: 2, multiplier: '2x', image: '/media/vector (7).png' },
+        { id: 7, target: 10, multiplier: '10x', image: '/media/vector (7).png' },
+        { id: 8, target: 0, multiplier: 'Null', image: '/media/vector (7).png' },
+        { id: 9, target: 20, multiplier: '20x', image: '/media/vector (7).png' },
     ];
 
     const [spinning, setSpinning] = useState(false);
@@ -92,7 +96,7 @@ export default function Spinner() {
                         }, 10); // Wait for the spin to stop
                     }
                 // }, 5000); // Infinite scrolling duration (5 seconds)
-                }, 8000); // Infinite scrolling duration (8 seconds)
+                }, 4000); // Infinite scrolling duration (8 seconds)
             }
         } catch (error: any) {
             if (typeof error === "string") {

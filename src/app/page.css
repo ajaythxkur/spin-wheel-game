@@ -87,6 +87,7 @@ h1 {
   left: 55%;
   background: var(--btn-1) !important;
   color: var(--btntxt-1) !important;
+  z-index: 999 !important;
 }
 .btn2 {
   top: 50%;

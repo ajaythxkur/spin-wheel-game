@@ -135,12 +135,23 @@
 .spinner::-webkit-scrollbar {
     display: none;
 }
+.spinner-wrapper {
+    overflow: hidden;
+    height: 279px; /* Same as item height */
+    position: relative;
+  }
+  
+  .spinner {
+    display: flex;
+    flex-direction: column;
+  }
 
 .spin-item {
     text-align: center;
     position: relative;
     padding: 25px 0px;
     border-bottom: 1px solid #ffffff20;
+    height: 150px;
 }
 
 /* .spin-item p {

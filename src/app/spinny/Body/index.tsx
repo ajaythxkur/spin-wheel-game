@@ -6,6 +6,7 @@ import ConnectWallet from '@/app/spinny/Connect'
 import Spinner from '@/app/spinny/Spinner'
 import Link from 'next/link';
 import { GoArrowUpRight } from "react-icons/go";
+import { WalletButtons } from '@/components/WalletButton'
 export default function Body() {
     return (
         <>
@@ -22,7 +23,7 @@ export default function Body() {
                                     <Link href="/#"><p className='fs-6 m-0'>Follow X</p></Link>
                                     <Link href="/#"><p className='fs-6 m-0'>Buy $MEOW <GoArrowUpRight className='mb-1 fs-5' /></p></Link>
                                 </div>
-                                <ConnectWallet />
+                                <WalletButtons />
                             </div>
                         </div>
                     </div>
@@ -40,9 +41,7 @@ export default function Body() {
                                 </div>
                                 <Spinner />
 
-                                {/* <div className="text-center">
-                                <button className='connect-btn rounded-pill btn-2'>Connect Wallet</button>
-                            </div> */}
+                             
                             </div>
                         </div>
                         <div className="stickers">

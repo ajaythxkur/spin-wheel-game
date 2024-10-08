@@ -35,6 +35,7 @@ export function DepositWithdraw() {
                     typeArguments: [coin]
                 }
             });
+            console.log(pool_data)
             const [pool] = pool_data;
             const amt = Number(pool) / Math.pow(10, coin_info.decimals)
             setBal(amt.toString() + coin_info.symbol)
@@ -127,7 +128,7 @@ export function DepositWithdraw() {
                         <button onClick={() => setCoin(savedCoin.asset_type as Coin)} key={index} className={`btn ${coin === savedCoin.asset_type ? "btn-success" : ""}`}>{savedCoin.name}</button>
                     ))
                 }
-                <h4>Pool Balance: {bal}</h4>
+                <h4 className="text-white">Pool Balance: {bal}</h4>
             </div>
             <div className="col-md-6">
                 <form className="form p-3 border rounded mb-3" onSubmit={onDeposit}>

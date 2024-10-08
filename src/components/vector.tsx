@@ -19,7 +19,9 @@ export function Vector() {
             </div>
 
             <div className="btn-main">
-                <button className="btn rounded-pill btns btn1" onClick={playSound}>GM $MEOW</button>
+            <Link href={'/spin'} target="_blank">
+                <button className="btn rounded-pill btns btn1" onClick={playSound}>$MEOW SPIN</button>
+                </Link>
                 <button className="btn rounded-pill btns btn2" onClick={playSound}>SAY $MEOW</button>
                 <Link href={'https://x.com/Meowtos'} target="_blank">
                 <button className="btn rounded-pill btns btn3">TWEET $MEOW</button>

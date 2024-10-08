@@ -1,5 +1,6 @@
 .admin-section {
     min-height: 100vh;
+    background-color: #333;
 }
 .form .form-control::placeholder {
     opacity: 0.6;

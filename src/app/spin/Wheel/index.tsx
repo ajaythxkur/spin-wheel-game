@@ -8,6 +8,9 @@ import { getAptosConfig } from "@/utils/getAptosConfig";
 import { toast } from "sonner";
 import { coins } from "@/utils/coins";
 const aptos = getAptosConfig();
+import { Protest_Strike } from "next/font/google"
+const font = Protest_Strike({ subsets: ["latin"], weight: "400" });
+
 const options = [
     {
         idx: "2",
@@ -236,6 +239,8 @@ export function SpinWheel() {
                     onStopSpinning={() => {
                         setMustSpin(false);
                     }}
+                    fontFamily={font.style.fontFamily}
+                    fontStyle={font.style.fontStyle}
                 />
                 {
                     object

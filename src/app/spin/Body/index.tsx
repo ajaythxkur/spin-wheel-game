@@ -7,6 +7,7 @@ import { GoArrowUpRight } from "react-icons/go";
 import { WalletButtons } from '@/components/WalletButton'
 import dynamic from 'next/dynamic';
 import { BUY_LINK, TG, TWITTER } from '@/utils/constant';
+
 const SpinWheel = dynamic(
     async () => {
         const { SpinWheel } = await import("../Wheel");

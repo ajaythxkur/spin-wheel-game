@@ -259,7 +259,7 @@ module meow::meow_spin {
     }
 
     #[view]
-    public fun get_configuration(): (u64, u64, u64, u64) acquires TokenConfig {
+    public fun get_configuration(): (u64, u64, u64, u64) acquires Config {
         assert_config_exists();
         let config = borrow_global<Config>(@meow_admin);
         (config.thousand_x_on, config.hundered_x_on, config.ten_x_on, config.two_x_on)
@@ -268,6 +268,11 @@ module meow::meow_spin {
     #[view]
     public fun get_coin_balance<CoinType>(addr: address): u64 {
         coin::balance<CoinType>(addr)
+    }
+
+    #[view]
+    public fun get_pool<CoinType>(): u64 {
+        coin::balance<CoinType>(get_app_signer_addr())
     }
 
     #[test_only]

@@ -2,6 +2,7 @@ import "./page.css"
 import { Body } from "./Body";
 import { DepositWithdraw } from "./DepositWithdraw";
 import { SpinWheel } from "./SpinWheel";
+import { Events } from "./Events";
 export const metadata = {
     title: "Spin - MEOW"
 }
@@ -19,6 +20,11 @@ export default function Page(){
             </div>
             <div className="container">
                 <SpinWheel />
+            </div>
+            <div className="container">
+                <div className="row">
+                    <Events />
+                </div>
             </div>
         </main>
     )

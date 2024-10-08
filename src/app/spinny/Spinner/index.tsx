@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useWallet } from '@aptos-labs/wallet-adapter-react';
@@ -8,9 +8,10 @@ import { Coin } from '@/app/meowmin/Body';
 import { coins } from '@/utils/coins';
 import { toast } from 'sonner';
 const aptos = getAptosConfig();
+
 export default function Spinner() {
     const { account, signAndSubmitTransaction } = useWallet();
-    const [coin, setCoin] = useState<Coin>(coins[0].asset_type as Coin)
+    const [coin, setCoin] = useState<Coin>(coins[0].asset_type as Coin);
     const items = [
         { id: 1, target: 2, multiplier: '2x', image: '/media/vector (7).png' },
         { id: 2, target: 10, multiplier: '10x', image: '/media/vector (7).png' },
@@ -21,6 +22,7 @@ export default function Spinner() {
 
     const [spinning, setSpinning] = useState(false);
     const [spinDegrees, setSpinDegrees] = useState(0); // Tracks the total rotation in degrees
+    const [isInfiniteScrolling, setIsInfiniteScrolling] = useState(false);
 
     useEffect(() => {
         async function getCoinConfig() {
@@ -33,19 +35,22 @@ export default function Spinner() {
                     }
                 });
                 const [coin_used, _] = coin_config;
-                const c = coins.find((cn)=> cn.name === coin_used)
+                const c = coins.find((cn) => cn.name === coin_used);
                 setCoin(c?.asset_type as Coin);
             } catch (error) {
-                console.error(error)
+                console.error(error);
             }
         }
-        getCoinConfig()
-    }, [])
-    const startSpinning = async() => {
+        getCoinConfig();
+    }, []);
+
+    const startSpinning = async () => {
         try {
             if (!account?.address) {
-                throw new Error("Connect your wallet")
+                throw new Error("Connect your wallet");
             }
+
+            // Start the transaction
             const pendingTxn = await signAndSubmitTransaction({
                 sender: account.address,
                 data: {
@@ -53,40 +58,49 @@ export default function Spinner() {
                     typeArguments: [coin],
                     functionArguments: []
                 }
-            })
-            setSpinning(true);
-            const transaction = await aptos.waitForTransaction({ transactionHash: pendingTxn.hash })
-            setTimeout(() => {
-                setSpinning(false);
-            }, 4000);
-            const eventType = `${ABI}::meow_spin::SpinEvent`;
+            });
+
+            // Wait for the transaction to be confirmed
+            const transaction = await aptos.waitForTransaction({ transactionHash: pendingTxn.hash });
+
+            // Check if transaction is successful
             if (transaction.type === "user_transaction") {
-                const event = transaction.events.find((event) => event.type === eventType);
-                if (event) {
-                    const target = event.data["win_multiplier"];
-                    const targetIndex = items.findIndex((v) => v.target.toString() === target.toString());
-                    console.log(targetIndex)
-                    const spinRounds = 5; 
-                    const itemHeight = 150; 
-                    const newSpinDegrees = -(spinRounds * items.length + targetIndex) * itemHeight;
-                    setSpinDegrees(newSpinDegrees);
-                    setTimeout(() => {
-                        setSpinning(false);
-                    }, 4000); 
-                }
+                // Start infinite scrolling after transaction approval
+                setIsInfiniteScrolling(true);
+
+                // Stop infinite scrolling after 5 seconds
+                setTimeout(() => {
+                    setIsInfiniteScrolling(false);
+                    setSpinning(true); // Start spinning after infinite scroll stops
+
+                    // Handle the result
+                    const eventType = `${ABI}::meow_spin::SpinEvent`;
+                    const event = transaction.events.find((event) => event.type === eventType);
+                    if (event) {
+                        const target = event.data["win_multiplier"];
+                        const targetIndex = items.findIndex((v) => v.target.toString() === target.toString());
+                        console.log(targetIndex);
+
+                        const spinRounds = 5; // Total number of spins before stopping
+                        const itemHeight = 150; // Adjust this based on your item height
+                        const newSpinDegrees = -(spinRounds * items.length + targetIndex) * itemHeight;
+                        setSpinDegrees(newSpinDegrees);
+
+                        setTimeout(() => {
+                            setSpinning(false);
+                        }, 4000); // Wait for the spin to stop
+                    }
+                }, 5000); // Infinite scrolling duration (5 seconds)
             }
-            // getClaim()
         } catch (error: any) {
             if (typeof error === "string") {
-                return toast.error(error)
+                return toast.error(error);
             }
-            toast.error(error.message)
+            toast.error(error.message);
         } finally {
-            setSpinning(false)
+            setSpinning(false);
         }
     };
-
-
 
     return (
         <div>
@@ -95,40 +109,30 @@ export default function Spinner() {
                     <Image src="/media/Margin.png" alt="arrow-left" height={281} width={32} />
                 </div>
                 <div className="spinner-wrapper">
-                <div 
-                    className="spinner" 
-                    style={{
-                        transform: `translateY(${spinDegrees}px)`,
-                        transition: 'transform 4s cubic-bezier(0.68, -0.55, 0.27, 1.55)' // Custom easing for bounce effect
-                    }}
-                >
-                    {items.map((item, index) => (
-                        <div className={`spin-item`} key={item.id}>
-                            <Image src={item.image} alt={`meow-logo-${index}`} height={108} width={140} />
-                            <p>{item.multiplier}</p>
-                        </div>
-                    ))}
-                </div>
+                    <div 
+                        className={`spinner ${isInfiniteScrolling ? 'infinite-scroll' : ''}`}
+                        style={{
+                            transform: `translateY(${spinDegrees}px)`,
+                            transition: spinning ? 'transform 4s cubic-bezier(0.68, -0.55, 0.27, 1.55)' : 'none',
+                        }}
+                    >
+                        {items.map((item, index) => (
+                            <div className={`spin-item`} key={item.id}>
+                                <Image src={item.image} alt={`meow-logo-${index}`} height={108} width={140} />
+                                <p>{item.multiplier}</p>
+                            </div>
+                        ))}
+                    </div>
                 </div>
                 <div className="center-view">
                     <Image src="/media/Margin (1).png" alt="arrow-left" height={281} width={32} />
                 </div>
             </div>
             <div className="text-center">
-                {/* <button className='connect-btn rounded-pill btn-2'>Spin</button> */}
-                <button onClick={startSpinning} className='connect-btn rounded-pill btn-2' disabled={spinning}>
-                    {spinning ? 'Spinning...' : 'Spin'}
+                <button onClick={startSpinning} className='connect-btn rounded-pill btn-2' disabled={spinning || isInfiniteScrolling}>
+                    {spinning || isInfiniteScrolling ? 'Spinning...' : 'Spin'}
                 </button>
             </div>
-
-            {/* Display result */}
-            {/* {result && !spinning && (
-                <div className="text-center mt-4">
-                    <h3>Congratulations! You won {result.multiplier}</h3>
-                </div>
-            )} */}
         </div>
     );
 };
-
-

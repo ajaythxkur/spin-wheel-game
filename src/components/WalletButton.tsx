@@ -37,8 +37,8 @@ export const WalletButtons = () => {
     if (connected && account?.address) {
         return (
             <div className="connected d-flex align-center">
-                <button className="connect-btn rounded disconnect dropdown-toggle position-relative" data-bs-toggle="dropdown" aria-expanded="false" >{shortenAddress(account.address)}<RiArrowDropDownLine className="arrow-icon" /></button>
-                <ul className="dropdown-menu p-0 rounded wallet-dd">
+                <button className="connect-btn rounded-pill disconnect dropdown-toggle position-relative" data-bs-toggle="dropdown" aria-expanded="false" >{shortenAddress(account.address)}<RiArrowDropDownLine className="arrow-icon" /></button>
+                <ul className="dropdown-menu p-0 rounded wallet-dd overflow-hidden">
                     <li className="px-3 py-3" onClick={handleCopy(account.address)}><BsCopy className="me-2" />Copy Address</li>
                     <li className="px-3 py-3" onClick={disconnect}><RxExit className="me-2" /> Disconnect</li>
                 </ul>
@@ -119,7 +119,7 @@ const WalletView = ({ wallet }: { wallet: Wallet }) => {
         return (
             <>
                 <div  data-bs-dismiss="modal" className="wallet-item pointer" onClick={() => onWalletConnectRequest(wallet.name)}>
-                    <p className="w-100 text-center m-0">
+                    <p className="w-100 text-light text-start m-0">
                         {wallet.name}
                     </p>
                 </div>

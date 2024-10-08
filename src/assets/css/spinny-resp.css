@@ -6,6 +6,81 @@
     }
 }
 
+@media (max-width: 1440px) and (min-width: 1200px) and (min-height: 600px) and (max-height: 900px) {
+    /* header */
+    .logo{
+        height: 60px;
+        width: 60px;
+    }
+    .header .connect-btn {
+        padding: 12px 20px;
+        font-size: 15px;
+        line-height: 15px;
+        border-width: 2px;
+    }
+
+    /* Spinner */
+    .spinny {
+        padding: 90px 0px 40px 0px;
+    }
+
+    .spinny .container {
+        padding: 0px 20px 60px 20px !important;
+        max-width: 60% !important;
+    }
+
+    .spinny .vc-1 {
+        margin-top: -60px;
+        height: 80px;
+        width: 80px;
+    }
+
+    .spinny .vc-2 {
+        margin-top: -18px;
+        height: 49px;
+        width: 210px;
+    }
+
+    .spin-wrapper {
+        margin-top: 40px;
+        padding-top: 0px;
+        height: 220px;
+    }
+
+    .spin-wrapper .center-view {
+        display: flex;
+        align-items: center;
+    }
+
+    .spinner {
+        height: 220px;
+        width: 170px;
+    }
+
+    .spin-item img {
+        height: 96px;
+        width: 130px;
+    }
+
+    .spin-item p {
+        font-size: 25px;
+        font-weight: 900;
+        line-height: 40px;
+        margin-top: -70px;
+    }
+
+    .btn-2 {
+        margin-top: 32px;
+    }
+
+    .stickers img {
+        width: 200px;
+        height: 45px;
+    }
+
+}
+
+
 /* Resp mobile */
 @media(max-width:767px) and (min-width:320px) {
 

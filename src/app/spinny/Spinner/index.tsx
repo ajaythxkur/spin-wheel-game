@@ -89,9 +89,10 @@ export default function Spinner() {
                         setTimeout(() => {
                             setSpinning(false);
                             setResult(items[targetIndex].multiplier); // Set the result based on the landed item
-                        }, 4000); // Wait for the spin to stop
+                        }, 10); // Wait for the spin to stop
                     }
-                }, 5000); // Infinite scrolling duration (5 seconds)
+                // }, 5000); // Infinite scrolling duration (5 seconds)
+                }, 8000); // Infinite scrolling duration (8 seconds)
             }
         } catch (error: any) {
             if (typeof error === "string") {
@@ -113,7 +114,7 @@ export default function Spinner() {
                     <div 
                         className={`spinner ${isInfiniteScrolling ? 'infinite-scroll' : ''}`}
                         style={{
-                            transform: `translateY(${spinDegrees}px)`,
+                            // transform: `translateY(${spinDegrees}px)`,
                             transition: spinning ? 'transform 4s cubic-bezier(0.68, -0.55, 0.27, 1.55)' : 'none',
                         }}
                     >

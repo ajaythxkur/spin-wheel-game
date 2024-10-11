@@ -1,31 +1,44 @@
 'use client'
 import Image from 'next/image'
-import '@/assets/css/demo.css'
+import '@/assets/css/home.css'
 import { FaTelegram, FaXTwitter } from "react-icons/fa6";
 import Link from 'next/link'
 import { BUY_LINK } from "@/utils/constant"
 import { TG, TWITTER } from "@/utils/constant";
-export default function Demo() {
+export default function HomePage() {
     return (
         <>
             <section className="mw-banner">
                 <div className="container p-0">
                     <div className="row mw-header align-items-center m-0">
-                        <div className="col-4 col-sm-4">
-                            <Image src="/media/logo.svg" alt="logo" height={60} width={60} /><span className='fs-3 mt-2'>$MEOW</span>
+                        <div className="col-4 col-sm-2">
+                            <div className="d-flex align-items-center">
+                                
+                            <Image src="/media/eye-close.webp" alt="logo" height={60} width={60} /><span className='fs-3'>$MEOW</span>
+
+                            </div>
                         </div>
-                        <div className="col-8 col-sm-4 text-center">
-                            <div className="menu">
+                        <div className="col-8 col-sm-7 text-center">
+                            <div className="menu d-flex gap-4 justify-content-center">
                                 <Link target="_blank" href={'/spin'}>
-                                <p className='m-0'>Spin & Win</p>
+                                    <p className='m-0'>Spin & Win</p>
+                                </Link>
+                                <Link target="_blank" href={'https://app.legends.trade/premarket'}>
+                                    <p className='m-0'>Pre-market</p>
+                                </Link>
+                                <Link href={'/#'} className='soon'>
+                                    <p className='m-0'>Cooking!</p>
+                                </Link>
+                                <Link href={'/#'} className='soon'>
+                                    <p className='m-0'>Cooking!</p>
                                 </Link>
                             </div>
                         </div>
-                        <div className="col-4 col-sm-4 text-end mobile-hide">
+                        <div className="col-4 col-sm-3 text-end mobile-hide">
                             <Link href={TG} target="_blank"><FaTelegram className='me-3 fs-4' /></Link>
                             <Link href={TWITTER} target="_blank"> <FaXTwitter className='me-3 fs-4' /></Link>
                             <Link target="_blank" href={BUY_LINK}>
-                            <button className='buy-btn'>Buy Meow</button>
+                                <button className='buy-btn'>Buy Meow</button>
                             </Link>
                         </div>
                     </div>
@@ -36,10 +49,10 @@ export default function Demo() {
                             <h1>$MEOW</h1>
                             {/* <h6>Just a cat with few dollars on Aptos $MEOW</h6> */}
                             <p>Meow is here to revolutionize the meme coin space with a touch of feline fun! Whether you&apos;re a crypto enthusiast or just love a good meme, Meow brings together the power of community, humor, and innovation. Get ready to pounce on the next big thing in crypto with Meow — your purrfect investment!</p>
-                            <div className='pt-3 d-flex gap-3 align-items-center'>
-                            <Link href={BUY_LINK} target="_blank"><button className='buy-btn'>Buy Meow</button></Link>
-                                <Link href={TG} target="_blank"><FaTelegram className='me fs-4' /></Link>
-                                <Link href={TWITTER} target="_blank"><FaXTwitter className='me fs-4' /></Link>
+                            <div className='pt-3 d-flex gap-4 align-items-center'>
+                                <Link href={BUY_LINK} target="_blank"><button className='buy-btn'>Buy Meow</button></Link>
+                                <Link href={TG} target="_blank"><FaTelegram className='fs-3' /></Link>
+                                <Link href={TWITTER} target="_blank"><FaXTwitter className='fs-3' /></Link>
                             </div>
                         </div>
                         <div className="col-12 col-sm-6 p-0 text-end right-col">

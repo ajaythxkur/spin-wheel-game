@@ -19,6 +19,12 @@
 .mw-banner a:hover{
     color: #5B1D42 !important;
 }
+.mw-banner a.soon {
+    color:#ffffff90;
+}
+.mw-banner a.soon:hover{
+    color: #ffffff80 !important;
+}
 
 .mw-header {
     /* background: #FEF9E5; */
@@ -343,5 +349,11 @@ p {
     }
     .mw-header p{
         text-align:right;
+    }
+    .mw-header .menu a p{
+        font-size: 14px !important;
+    }
+    .mw-header .menu a.soon{
+        display: none;
     }
 }

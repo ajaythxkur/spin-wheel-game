@@ -1,0 +1,343 @@
+.banner {
+    height: 100vh;
+    /* background: #F8EECD; */
+    background: #5B1D42CC;
+    /* color: #000000; */
+    color: #ffffff;
+    padding: 20px;
+}
+
+.banner .container {
+    max-width: 80% !important;
+}
+.banner a {
+    color:#ffffff;
+    /* color:#000000; */
+    text-decoration:none;
+    transition:0.5s ease;
+}
+.banner a:hover{
+    color: #5B1D42 !important;
+}
+
+.header {
+    /* background: #FEF9E5; */
+    background: #EC61A4;
+    padding: 4px;
+    border-radius: 8px;
+    box-shadow: 1px 2px 0px 3px #000000;
+}
+
+.buy-btn {
+    /* background: #E28546; */
+    background: #5B1D42;
+    color: #ffffff;
+    padding: 16px 24px;
+    border: unset;
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 16px;
+    letter-spacing: 1px;
+    /* border: 1px solid #E28546; */
+    transition: all 0.5s ease;
+}
+
+.buy-btn:hover {
+    background: #a54200;
+    color: #ffffff;
+}
+
+/* main */
+.main {
+    margin-top: 140px !important;
+    z-index:9;
+    position:relative
+}
+
+h5 {
+    font-size: 32px;
+}
+
+h1 {
+    margin-top: 24px;
+    font-size: 90px;
+    line-height: 80px;
+}
+
+h6 {
+    margin-top: 16px;
+}
+
+p {
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 28px;
+}
+
+.right-1 {
+    z-index: 999;
+    position: relative;
+}
+
+.right-2 {
+    margin-top: -15px;
+}
+
+.sticker {
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+}
+
+.vec1,.vec2, .vec3, .vec4{
+    opacity: 0.7;
+}
+.vec1,.vec2{
+    position:absolute;
+}
+
+.vec1 {
+    left: 0px;
+    top: 60px;
+    animation: peek 5s infinite;
+}
+.vec2 {
+    animation: peek2 5s 2.5s infinite;
+    transform:translateX(-100%);
+}
+@keyframes peek {
+    0% {transform: translateX(0);}
+    50% {transform: translateX(-100%);}
+    100% {transform: translateX(0%);}
+}
+@keyframes peek2 {
+    0% {transform: translateX(100%) rotate(180deg);}
+    50% {transform: translateX(0%) rotate(180deg);}
+    100% {transform: translateX(100%) rotate(180deg);}
+}
+
+.vec3{animation: peek3 5s 2.5s infinite;}
+.vec4{animation: peek4 5s 2.5s infinite;}
+@keyframes peek3 {
+    0% {transform: translateX(0);}
+    50% {transform: translateX(-100%);}
+    100% {transform: translateX(0%);}
+}
+@keyframes peek4 {
+    0% {transform: translateX(100%) rotate(180deg);}
+    50% {transform: translateX(0%) rotate(180deg);}
+    100% {transform: translateX(100%) rotate(180deg);}
+}
+
+
+
+.vec2 {
+    right: 0px;
+    top: 60px;
+    transform: rotate(180deg);
+}
+
+.vec3 {
+    position: absolute;
+    left: 0px;
+    bottom: 60px;
+}
+
+.vec4 {
+    position: absolute;
+    right: 0px;
+    bottom: 60px;
+    transform: rotate(180deg);
+}
+
+.meme1,.meme2,.meme3{
+        position: absolute;
+        opacity: 0.6;
+        border: 6px solid #E28546;
+        height: 120px;
+        width: 120px;
+    }
+.meme1 {
+    top: 20%;
+    left: 58%;
+}
+
+.meme2 {
+    top: 30%;
+    left: 30%;
+}
+
+.meme3 {
+    bottom: 18%;
+    left: 45%;
+}
+
+
+/* animation */
+.sticker-wrapper {
+    overflow: hidden;
+}
+
+.sticker {
+    display: flex;
+    animation: marquee 80s linear infinite;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+
+/* resp laptop */
+@media(max-width:1440px) {
+    .banner .container {
+        max-width: 90% !important;
+        padding-left: 32px !important;
+        padding-right: 32px !important;
+    }
+}
+
+@media (max-width: 1440px) and (min-width: 1200px){
+    .side-meow img{
+        height:150px;
+        width: 150px;
+    }
+    .main {
+        margin-top: 100px !important;
+    }
+    .right-2 {
+        height: 400px;
+        width: 400px;
+    }
+    .meme2 {
+        top: 30%;
+        left: 34%;
+    }
+    .meme1 {
+        top: 22%;
+        left: 58%;
+    }
+    .meme3 {
+        bottom: 12%;
+        left: 50%;
+    }
+}
+
+@media (max-width: 1440px) and (min-width: 1200px) and (min-height: 600px) and (max-height: 900px) {
+    h1 {
+        margin-top: 24px;
+        font-size: 72px;
+        line-height: 72px;
+        margin-bottom:0px
+    }
+    h5 {
+        font-size: 20px;
+        line-height: 20px;
+    }
+    .side-meow img{
+        height:100px;
+        width: 100px;
+    }
+    .main {
+        margin-top: 60px !important;
+    }
+    .right-2 {
+        height: 250px;
+        width: 250px;
+    }
+    .meme1,
+    .meme2,
+    .meme3{
+        position: absolute;
+        opacity: 0.6;
+        border: 6px solid #E28546;
+        height: 100px;
+        width: 100px;
+    }
+    .meme2 {
+        top: 33%;
+        left: 34%;
+    }
+    .meme1 {
+        top: 22%;
+        left: 58%;
+    }
+    .meme3 {
+        bottom: 12%;
+        left: 50%;
+    }
+}
+/* Resp mobile */
+@media(max-width:767px) and (min-width:320px) {
+    .banner{
+        overflow:hidden !important;
+        padding:16px 24px;
+    }
+    .banner .container {
+        max-width: 100% !important;
+        padding:0px !important
+    }
+    .main {
+        margin-top: 60px !important;
+    }
+    h1 {
+        margin-top: 16px;
+        font-size: 56px;
+        line-height: 56px;
+        margin-bottom:0px
+    }
+    h5 {
+        font-size: 14px;
+        line-height: 14px;
+    }
+    p{
+        font-size:14px;
+        line-height:24px;
+    }
+    .right-col{
+        display:none;
+    }
+    .side-meow img{
+        height:40px;
+        width: 40px;
+    }
+   
+    .meme1,.meme2,.meme3{
+        height: 60px;
+        width: 60px;
+        border-width:4px
+
+    }
+    .meme2 {
+        top: unset;
+        left: 20%;
+        bottom:15%
+    }
+    .meme1 {
+        top: 22%;
+        left: 58%;
+    }
+    .meme3 {
+        bottom: 22%;
+        left: 70%;
+    }
+    .vec1, .vec2 {
+        top: 90px;
+    }
+
+    .mobile-hide{
+        display:none
+    }
+    .header span{
+        display:none
+    }
+    .header p{
+        text-align:right
+    }
+}

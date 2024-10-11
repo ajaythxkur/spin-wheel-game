@@ -1,4 +1,4 @@
-.banner {
+.mw-banner {
     height: 100vh;
     /* background: #F8EECD; */
     background: #5B1D42CC;
@@ -7,20 +7,20 @@
     padding: 20px;
 }
 
-.banner .container {
+.mw-banner .container {
     max-width: 80% !important;
 }
-.banner a {
+.mw-banner a {
     color:#ffffff;
     /* color:#000000; */
     text-decoration:none;
     transition:0.5s ease;
 }
-.banner a:hover{
+.mw-banner a:hover{
     color: #5B1D42 !important;
 }
 
-.header {
+.mw-header {
     /* background: #FEF9E5; */
     background: #EC61A4;
     padding: 4px;
@@ -172,13 +172,16 @@ p {
     left: 45%;
 }
 
-
 /* animation */
-.sticker-wrapper {
+.mw-banner{position: relative;}
+.bt-sticker-wrapper {
     overflow: hidden;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
 }
 
-.sticker {
+.bt-sticker {
     display: flex;
     animation: marquee 80s linear infinite;
 }
@@ -196,7 +199,7 @@ p {
 
 /* resp laptop */
 @media(max-width:1440px) {
-    .banner .container {
+    .mw-banner .container {
         max-width: 90% !important;
         padding-left: 32px !important;
         padding-right: 32px !important;
@@ -248,8 +251,8 @@ p {
         margin-top: 60px !important;
     }
     .right-2 {
-        height: 250px;
-        width: 250px;
+        height: 300px;
+        width: 300px;
     }
     .meme1,
     .meme2,
@@ -275,16 +278,17 @@ p {
 }
 /* Resp mobile */
 @media(max-width:767px) and (min-width:320px) {
-    .banner{
+    .mw-banner{
         overflow:hidden !important;
-        padding:16px 24px;
+        padding:16px 24px !important;
+        height: 93vh;
     }
-    .banner .container {
+    .mw-banner .container {
         max-width: 100% !important;
-        padding:0px !important
+        padding:0px !important;
     }
     .main {
-        margin-top: 60px !important;
+        margin-top: 80px !important;
     }
     h1 {
         margin-top: 16px;
@@ -304,13 +308,13 @@ p {
         display:none;
     }
     .side-meow img{
-        height:40px;
-        width: 40px;
+        height:50px;
+        width: 50px;
     }
    
     .meme1,.meme2,.meme3{
-        height: 60px;
-        width: 60px;
+        height: 70px;
+        width: 70px;
         border-width:4px
 
     }
@@ -334,10 +338,10 @@ p {
     .mobile-hide{
         display:none
     }
-    .header span{
+    .mw-header span{
         display:none
     }
-    .header p{
-        text-align:right
+    .mw-header p{
+        text-align:right;
     }
 }

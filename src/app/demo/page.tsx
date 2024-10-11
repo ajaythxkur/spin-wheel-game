@@ -8,9 +8,9 @@ import { TG, TWITTER } from "@/utils/constant";
 export default function Demo() {
     return (
         <>
-            <section className="banner">
+            <section className="mw-banner">
                 <div className="container p-0">
-                    <div className="row header align-items-center m-0">
+                    <div className="row mw-header align-items-center m-0">
                         <div className="col-4 col-sm-4">
                             <Image src="/media/logo.svg" alt="logo" height={60} width={60} /><span className='fs-3 mt-2'>$MEOW</span>
                         </div>
@@ -35,7 +35,7 @@ export default function Demo() {
                             <h5>MEOW MONEY</h5>
                             <h1>$MEOW</h1>
                             {/* <h6>Just a cat with few dollars on Aptos $MEOW</h6> */}
-                            <p>Meow is here to revolutionize the meme coin space with a touch of feline fun! Whether you're a crypto enthusiast or just love a good meme, Meow brings together the power of community, humor, and innovation. Get ready to pounce on the next big thing in crypto with Meow — your purrfect investment!</p>
+                            <p>Meow is here to revolutionize the meme coin space with a touch of feline fun! Whether you&apos;re a crypto enthusiast or just love a good meme, Meow brings together the power of community, humor, and innovation. Get ready to pounce on the next big thing in crypto with Meow — your purrfect investment!</p>
                             <div className='pt-3 d-flex gap-3 align-items-center'>
                             <Link href={BUY_LINK} target="_blank"><button className='buy-btn'>Buy Meow</button></Link>
                                 <Link href={TG} target="_blank"><FaTelegram className='me fs-4' /></Link>
@@ -51,16 +51,16 @@ export default function Demo() {
                     </div>
                 </div>
 
-                <div className="sticker-wrapper">
-                    <div className="sticker d-flex">
+                <div className="bt-sticker-wrapper">
+                    <div className="bt-sticker">
                         {
                             Array.from({ length: 12 }).map((_, i) => (
-                                <Image src="/media/meow-sticker.png" alt="MEOW" height={64} width={300} className='' />
+                                <Image key={i} src="/media/meow-sticker.png" alt="MEOW" height={64} width={300} className='' />
                             ))
                         }
                         {
                             Array.from({ length: 12 }).map((_, i) => (
-                                <Image src="/media/meow-sticker.png" alt="MEOW" height={64} width={300} className='' />
+                                <Image key={i} src="/media/meow-sticker.png" alt="MEOW" height={64} width={300} className='' />
                             ))
                         }
                     </div>

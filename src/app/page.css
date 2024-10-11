@@ -146,8 +146,20 @@ h1 {
     left: 18%;
     margin-top: 40px !important;
    }
-  .vectors, .btn1, .btn2{
+  .vectors, .btn2{
     display: none !important;
+  }
+  .btn1{
+    top: 10%;
+    bottom: unset;
+    left: 2%;
+    font-size: 14px;;
+  }
+  .btn1 {
+    top: 2%;
+    bottom: unset;
+    left: 27%;
+    font-size: 14px;
   }
   .btn3{
     top: 10%;

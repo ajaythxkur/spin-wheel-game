@@ -23,7 +23,7 @@ export default function HomePage() {
                                 <Link target="_blank" href={'/spin'}>
                                     <p className='m-0'>Spin & Win</p>
                                 </Link>
-                                <Link target="_blank" href={'https://app.legends.trade/premarket'}>
+                                <Link target="_blank" href={'https://app.legends.trade/premarket?network=aptos'}>
                                     <p className='m-0'>Pre-market</p>
                                 </Link>
                                 <Link href={'/#'} className='soon'>

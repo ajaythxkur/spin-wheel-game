@@ -1,11 +1,15 @@
 'use client'
+import {useState} from 'react'
 import Image from 'next/image'
 import '@/assets/css/home.css'
 import { FaTelegram, FaXTwitter } from "react-icons/fa6";
 import Link from 'next/link'
 import { BUY_LINK } from "@/utils/constant"
 import { TG, TWITTER } from "@/utils/constant";
+import { RiMenu5Fill } from "react-icons/ri";
+
 export default function HomePage() {
+    const[showMenu, setShowMenu] = useState(false)
     return (
         <>
             <section className="mw-banner">
@@ -13,21 +17,21 @@ export default function HomePage() {
                     <div className="row mw-header align-items-center m-0">
                         <div className="col-4 col-sm-2">
                             <div className="d-flex align-items-center">
-                                
                             <Image src="/media/eye-close.webp" alt="logo" height={60} width={60} /><span className='fs-3'>$MEOW</span>
-
                             </div>
                         </div>
-                        <div className="col-8 col-sm-7 text-center">
-                            <div className="menu d-flex gap-4 justify-content-center">
-                                <Link target="_blank" href={'/spin'}>
+                        <div className="col-8 col-sm-7 text-center mb-menu">
+                        <RiMenu5Fill className='menu-toggle' onClick={()=>setShowMenu(!showMenu)}/>
+                            {/* <div className="menu d-flex gap-4 justify-content-center"> */}
+                            <div className={`menu d-flex gap-4 justify-content-center ${showMenu ? 'show' : ''}`}>
+                                <Link target="_blank" href={'/spin'} onClick={()=>setShowMenu(!showMenu)}>
                                     <p className='m-0'>Spin & Win</p>
                                 </Link>
-                                <Link target="_blank" href={'https://app.legends.trade/premarket?network=aptos'}>
+                                <Link target="_blank" href={'https://app.legends.trade/premarket?network=aptos'} onClick={()=>setShowMenu(!showMenu)}>
                                     <p className='m-0'>Pre-market</p>
                                 </Link>
-                                <Link href={'/#'} className='soon'>
-                                    <p className='m-0'>Cooking!</p>
+                                <Link target="_blank" href={'https://t.me/meow_sniper_bot'} onClick={()=>setShowMenu(!showMenu)}>
+                                    <p className='m-0'>Meow Bot</p>
                                 </Link>
                                 <Link href={'/#'} className='soon'>
                                     <p className='m-0'>Cooking!</p>

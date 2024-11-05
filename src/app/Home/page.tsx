@@ -33,8 +33,9 @@ export default function HomePage() {
                                 <Link target="_blank" href={'https://t.me/meow_sniper_bot'} onClick={()=>setShowMenu(!showMenu)}>
                                     <p className='m-0'>Meow Bot</p>
                                 </Link>
-                                <Link href={'/#'} className='soon'>
-                                    <p className='m-0'>Cooking!</p>
+                                {/* <Link href={'/#'} className='soon'> */}
+                                <Link target="_blank" href={'https://fi.meowtos.xyz'} onClick={()=>setShowMenu(!showMenu)}>
+                                    <p className='m-0'>Meowfi</p>
                                 </Link>
                             </div>
                         </div>
